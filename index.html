@@ -1,0 +1,396 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Film Roll Scroll</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    background:#1b143d;
+    color:white;
+    font-family:Arial, Helvetica, sans-serif;
+    overflow:hidden;
+    height:100vh;
+}
+
+/* BUTTONS - LOWER LEFT */
+
+.buttons{
+    position:fixed;
+    bottom:30px;
+    left:7%;
+    z-index:100;
+    display:flex;
+    gap:12px;
+}
+
+.buttons button{
+    background:transparent;
+    color:white;
+    border:1px solid white;
+    padding:12px 20px;
+    font-size:13px;
+    letter-spacing:1px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.buttons button:hover{
+    background:white;
+    color:#1b143d;
+}
+
+/* LEFT TEXT */
+
+.intro{
+    position:absolute;
+    left:7%;
+    top:50%;
+    transform:translateY(-50%);
+    width:28%;
+    z-index:10;
+}
+
+.intro h1{
+    font-size:34px;
+    font-weight:400;
+    margin-bottom:10px;
+}
+
+.intro p{
+    color:#c7c7c7;
+    font-size:14px;
+}
+
+/* FILM STRIPS */
+
+.gallery{
+    position:absolute;
+    right:2%;
+    top:50%;
+    transform:translateY(-50%);
+    width:68%;
+    height:170vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:22px;
+}
+
+.bar{
+    flex:1;
+    max-width:290px;
+    height:160vh;
+    background:#050505;
+    position:relative;
+    overflow:hidden;
+    transform:rotate(5deg);
+    padding:0 25px;
+}
+
+/* STAGGER BARS */
+
+.bar:nth-child(1){margin-top:120px;}
+.bar:nth-child(2){margin-top:-100px;}
+.bar:nth-child(3){margin-top:80px;}
+
+/* FILM HOLES */
+
+.bar::before,
+.bar::after{
+    content:"";
+    position:absolute;
+    top:-30px;
+    bottom:-30px;
+    width:16px;
+
+    background-image:repeating-linear-gradient(
+        to bottom,
+        #ffffff 0px,
+        #ffffff 14px,
+        transparent 14px,
+        transparent 30px
+    );
+
+    background-size:16px 30px;
+    background-repeat:repeat-y;
+}
+
+.bar::before{left:4px;}
+.bar::after{right:4px;}
+
+/* SCROLL TRACK */
+
+.scroll-content{
+    display:flex;
+    flex-direction:column;
+    gap:0;
+    will-change:transform;
+}
+
+.scroll-set{
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+    padding-bottom:14px;
+}
+
+/* PHOTOS */
+
+.item{
+    width:100%;
+    aspect-ratio:3/4;
+    overflow:hidden;
+    background:#3a3a3a;
+}
+
+.item img{
+    width:99%;
+    height:99%;
+    object-fit:cover;
+    display:block;
+}
+
+/* SCROLLING ANIMATION */
+
+.up .scroll-content{
+    animation:scrollUp 12s linear infinite;
+}
+
+.down .scroll-content{
+    animation:scrollDown 10s linear infinite;
+}
+
+@keyframes scrollUp{
+    from{transform:translateY(0);}
+    to{transform:translateY(-50%);}
+}
+
+@keyframes scrollDown{
+    from{transform:translateY(-50%);}
+    to{transform:translateY(0);}
+}
+
+/* MOBILE */
+
+@media(max-width:700px){
+
+    .buttons{
+        bottom:20px;
+        left:7%;
+        right:auto;
+        gap:8px;
+    }
+
+    .buttons button{
+        padding:10px 12px;
+        font-size:11px;
+    }
+
+    .intro{
+        top:15%;
+        transform:none;
+        width:86%;
+    }
+
+    .intro h1{
+        font-size:28px;
+    }
+
+    .gallery{
+        width:100%;
+        right:-2%;
+        top:60%;
+        height:170vh;
+        gap:12px;
+    }
+
+    .bar{
+        height:150vh;
+        padding:0 18px;
+    }
+
+    .bar::before,
+    .bar::after{
+        width:12px;
+        background-size:12px 24px;
+
+        background-image:repeating-linear-gradient(
+            to bottom,
+            white 0px,
+            white 10px,
+            transparent 10px,
+            transparent 24px
+        );
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- BUTTONS -->
+
+<div class="buttons">
+
+    <button onclick="window.location.href='page1.html'">
+        your babbyieeeeee →
+    </button>
+
+    <button id="musicButton" onclick="toggleMusic()">
+        ♫ PLAY MUSIC
+    </button>
+
+</div>
+
+<!-- BACKGROUND MUSIC -->
+
+<audio id="backgroundMusic" autoplay loop>
+    <source src="Meri Banogi Kya.mp3" type="audio/mpeg">
+</audio>
+
+<!-- LEFT TEXT -->
+
+<section class="intro">
+    <h1>Moments in motion.</h1>
+    <p>Three streams moving endlessly in different directions.</p>
+</section>
+
+<!-- FILM STRIPS -->
+
+<div class="gallery">
+
+    <!-- BAR 1 -->
+
+    <div class="bar up">
+        <div class="scroll-content">
+
+            <div class="scroll-set">
+                <div class="item"><img src="1.jpeg"></div>
+                <div class="item"><img src="2.jpeg"></div>
+                <div class="item"><img src="3.jpeg"></div>
+                <div class="item"><img src="4.jpeg"></div>
+            </div>
+
+            <div class="scroll-set" aria-hidden="true">
+                <div class="item"><img src="1.jpeg"></div>
+                <div class="item"><img src="2.jpeg"></div>
+                <div class="item"><img src="3.jpeg"></div>
+                <div class="item"><img src="4.jpeg"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- BAR 2 -->
+
+    <div class="bar down">
+        <div class="scroll-content">
+
+            <div class="scroll-set">
+                <div class="item"><img src="5.jpeg"></div>
+                <div class="item"><img src="6.jpeg"></div>
+                <div class="item"><img src="7.jpeg"></div>
+                <div class="item"><img src="8.jpeg"></div>
+            </div>
+
+            <div class="scroll-set" aria-hidden="true">
+                <div class="item"><img src="5.jpeg"></div>
+                <div class="item"><img src="6.jpeg"></div>
+                <div class="item"><img src="7.jpeg"></div>
+                <div class="item"><img src="8.jpeg"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- BAR 3 -->
+
+    <div class="bar up">
+        <div class="scroll-content">
+
+            <div class="scroll-set">
+                <div class="item"><img src="9.jpeg"></div>
+                <div class="item"><img src="10.jpeg"></div>
+                <div class="item"><img src="11.jpeg"></div>
+                <div class="item"><img src="12.jpeg"></div>
+            </div>
+
+            <div class="scroll-set" aria-hidden="true">
+                <div class="item"><img src="9.jpeg"></div>
+                <div class="item"><img src="10.jpeg"></div>
+                <div class="item"><img src="11.jpeg"></div>
+                <div class="item"><img src="12.jpeg"></div>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+const music = document.getElementById("backgroundMusic");
+const musicButton = document.getElementById("musicButton");
+
+/* MUSIC VOLUME */
+
+music.volume = 0.5;
+
+/* UPDATE BUTTON */
+
+function updateMusicButton(){
+    if(music.paused){
+        musicButton.textContent = "♫ PLAY MUSIC";
+    }else{
+        musicButton.textContent = "♫ PAUSE MUSIC";
+    }
+}
+
+/* PLAY AND PAUSE MUSIC */
+
+function toggleMusic(){
+
+    if(music.paused){
+
+        music.play().then(() => {
+            updateMusicButton();
+        }).catch(() => {
+            updateMusicButton();
+        });
+
+    }else{
+
+        music.pause();
+        updateMusicButton();
+
+    }
+
+}
+
+/* AUTOMATIC MUSIC */
+
+window.addEventListener("load", function(){
+
+    music.play().then(() => {
+        updateMusicButton();
+    }).catch(() => {
+        updateMusicButton();
+    });
+
+});
+
+</script>
+
+</body>
+</html>
